@@ -6,11 +6,16 @@ Item obrigatório do núcleo comum: *CI/CD* e *aplicação em nuvem, pública e 
 
 | Parte | Situação |
 |---|---|
-| CI (testes e análise) | **funciona**: 5 jobs verdes na branch de trabalho, última execução #28 (commit `a44400c`) |
-| CI na `main` | **vermelho**: os pushes na `main` desde 27/08 falharam; o `ci.yml` da `main` é anterior à correção, que está no PR #3 |
-| CD (job `publicar`) | **escrito, nunca executado**. Só roda em push na `main` |
-| Job `imagem` | **nunca executado**, pelo mesmo motivo |
-| Aplicação no ar | `https://medsignal.tech`, publicada **à mão** em 24/11/2026; não tem os commits de 25/11 e 26/11 |
+| CI (testes e análise) | **funciona**: 5 jobs verdes na `main` (execução #31) e nos PRs #3 e #4 |
+| CD (job `publicar`) | **funciona**: primeira execução em 26/11/2026, execução #31, 5 min; resumo do job: "Publicado: commit d9aaeda… em https://medsignal.tech" |
+| Job `imagem` | **funciona**: primeira execução na mesma execução #31 |
+| Aplicação no ar | `https://medsignal.tech`, publicada **pelo pipeline**, commit `d9aaeda` (merge do PR #4). Antes disso a VPS tinha sido publicada à mão, em 24/11 |
+
+**Conferido de fora depois da publicação (26/11/2026):** painel novo no ar (sem a tela App Paciente), `/api/modo-de-teste` passou de 404 para 200, visão rodando com o vídeo de demonstração, `/visao/health` 404, Dozzle pedindo login, rota protegida devolvendo 401 sem token. Os avisos da execução são só de versão do Node nas ações do GitHub.
+
+## O caminho de uma mudança até o ar
+
+mudança no código → PR com os 5 jobs de teste → merge na `qa` → PR `qa` → `main` → merge na `main` → `imagem` e `publicar` (confere o servidor, envia a árvore testada, `atualizar.sh` com volta automática) → teste de fumaça pela internet → `~/medsignal/VERSAO` igual ao commit. Na primeira vez: PR #3 → `qa` (`72b4cac`), PR #4 → `main` (`d9aaeda`), execução #31.
 
 ## O pipeline (`.github/workflows/ci.yml`)
 
@@ -41,9 +46,11 @@ push ──▶ qualidade ─┐
 3. Roda `deploy/atualizar.sh <sha>`: guarda as imagens atuais como `:anterior`, reconstrói backend, frontend e visão, espera ficarem saudáveis e, **se não ficarem, volta às imagens anteriores** e falha o job. O Caddy só é recriado se o `Caddyfile` mudou, e a configuração nova é validada antes. No fim, importa os registros de ensaio se houver manifesto na VPS (ver [[Decisões técnicas|Decisoes-tecnicas]], item 21); se essa importação falhar, avisa e **não** reverte a publicação.
 4. Teste de fumaça pela internet: `/api/tenants`, a página, uma rota protegida devolvendo 401 sem token, e `~/medsignal/VERSAO` igual ao commit.
 
-Configuração no GitHub (feita em 24/11): segredo `VPS_SSH_KEY` e variáveis `VPS_HOST`, `VPS_USER`, `VPS_FINGERPRINT` e `DOMINIO`. Um teste de SSH feito a partir do computador passou; **o GitHub nunca usou o segredo**, porque o job nunca rodou.
+Configuração no GitHub (feita em 24/11): segredo `VPS_SSH_KEY` e variáveis `VPS_HOST`, `VPS_USER`, `VPS_FINGERPRINT` e `DOMINIO`. O segredo foi usado com sucesso pelo GitHub na primeira publicação, em 26/11/2026.
 
 **Banco não migra sozinho.** O `db/init` só roda na criação do volume, e reaplicar `02_perfis.sql` sobrescreveria permissões editadas pela tela. Mudança de banco é script rodado à mão, de propósito.
+
+**Antes da primeira publicação** foram guardados, na VPS, as imagens do que estava no ar (marca `:antes-do-cd`) e o vídeo de demonstração. O banco de produção não tinha dado a preservar e não é tocado pela publicação.
 
 **Voltar versão.** Automático se a nova não ficar saudável. Depois disso: `git revert` na `main` (o pipeline publica a reversão) ou reexecutar uma execução anterior que deu certo. Limite: se a falha for dentro do `atualizar.sh`, as **imagens** voltam, mas os **arquivos** enviados (compose, código) ficam.
 
