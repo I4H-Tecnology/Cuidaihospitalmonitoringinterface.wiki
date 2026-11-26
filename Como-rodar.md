@@ -58,7 +58,7 @@ visao/.venv/Scripts/python.exe visao/servir.py                        # sobe em 
 
 **A webcam só é aceita com `MEDSIGNAL_MODO_TESTE=true`**, e acende a luz física da câmera. Em operação a fonte é a câmera IP (`VISAO_FONTE=rtsp`). Para ensaiar sem câmera, `VISAO_FONTE=arquivo` com `VISAO_ARQUIVO` apontando para um vídeo: em tempo real ele se comporta como câmera e recomeça em laço ao terminar.
 
-O modo de teste vale para o projeto inteiro: a interface exibe a faixa "MODO DE TESTE" em todas as telas (inclusive antes do login), lendo o modo da API em `GET /api/modo-de-teste`; se a API não responder, a faixa não aparece. Em modo de teste os clipes podem ficar até 30 dias (fora dele, 24 h). Desligar o modo faz a visão recusar a webcam.
+O modo de teste vale para o projeto inteiro: no ambiente de desenvolvimento (`npm run dev`) a interface exibe a faixa "MODO DE TESTE" em todas as telas (inclusive antes do login); no build de produção a faixa não é desenhada (desde 26/11/2026, ver [[Decisões técnicas|Decisoes-tecnicas]], item 20). A faixa lê o modo da API em `GET /api/modo-de-teste`; se a API não responder, a faixa não aparece. Em modo de teste os clipes podem ficar até 30 dias (fora dele, 24 h). Desligar o modo faz a visão recusar a webcam.
 
 ## Variáveis do `.env` que importam
 

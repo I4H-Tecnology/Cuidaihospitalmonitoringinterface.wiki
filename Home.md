@@ -29,14 +29,14 @@ Projeto de Portfólio de Engenharia de Software, Centro Universitário Católica
 | API (FastAPI) | login com JWT, RBAC no servidor, câmeras, clínica, ocorrências, alertas por WebSocket, clipes, acompanhantes e portal da família, prontuário, saúde, modo de teste e registros de ensaio |
 | Serviço de visão | pipeline completo, reconexão automática, clipe de evidência com expurgo (24 h; até 30 dias só em modo de teste), `/health` |
 | Validação da IA | **recall da RFC não medido.** Avaliado no conjunto público UR Fall em 16/11/2026 (commit `f64c1b2`): 0% de recall no teste; nenhuma avaliação nova depois disso. As gravações próprias que a RFC define ainda não foram feitas. Ver [[Validação do modelo|Validacao-do-modelo]] |
-| CI | GitHub Actions com 5 jobs de teste e análise; **verde na `main`** desde 26/11/2026 (última: execução #36, commit `9731d8a`) |
-| CD | **funcionando**: duas publicações automáticas em 26/11/2026 (execuções #31 e #36), do merge na `main` até `https://medsignal.tech`, com a versão no ar conferida pelo próprio pipeline. Ver [[Implantação e CI/CD|Implantacao-e-CI-CD]] |
+| CI | GitHub Actions com 5 jobs de teste e análise; **verde na `main`** desde 26/11/2026 (última: execução #40, commit `e88be7b`) |
+| CD | **funcionando**: três publicações automáticas em 26/11/2026 (execuções #31, #36 e #40), do merge na `main` até `https://medsignal.tech`, com a versão no ar conferida pelo próprio pipeline. Ver [[Implantação e CI/CD|Implantacao-e-CI-CD]] |
 | Análise estática | Semgrep, Bandit, `pip-audit` e `npm audit` no CI, a cada push; SonarQube local com gate aprovado na análise de 24/11/2026 (commit `abe8cc5`). Os commits de 25 e 26/11 passaram no CI, mas **não** foram analisados no Sonar |
 | Observabilidade | `/api/saude`, `/health` da visão, log estruturado, Dozzle e tela Saúde do Sistema |
 | Wiki | esta; publicada na Wiki do GitHub em 26/11/2026, com edição restrita a quem tem acesso de escrita |
 
 ## Onde está o código
 
-O trabalho até 26/11/2026 entrou na `qa` pelo PR #3 e na `main` pelo PR #4; a `main` é o que está publicado em `https://medsignal.tech`. Os links desta Wiki apontam para a `qa`. A raiz do repositório tem `README.md` com a estrutura de pastas; cada serviço tem o próprio README (`frontend/`, `backend/`, `visao/`, `deploy/`).
+O trabalho até 26/11/2026 entrou na `qa` pelo PR #3 e na `main` pelo PR #4, e os ajustes seguintes pelos PRs #5 a #8; a `main` é o que está publicado em `https://medsignal.tech`. Os links desta Wiki apontam para a `qa`. A raiz do repositório tem `README.md` com a estrutura de pastas; cada serviço tem o próprio README (`frontend/`, `backend/`, `visao/`, `deploy/`).
 
 A Wiki explica **por quê**. O código mostra **como**. Quando os dois divergirem, o código é a verdade e esta página está desatualizada: abra um issue.
