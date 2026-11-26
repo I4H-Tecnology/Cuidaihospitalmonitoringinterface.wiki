@@ -50,7 +50,9 @@ Limitação reconhecida pela própria RFC: dados encenados não capturam toda a 
 |---|---|---|
 | UR Fall (câmera 0) | avaliação do detector (tabela acima) | conjunto público, licença CC BY-NC-SA 4.0, resultados versionados |
 | Clipes de ensaio do autor | registros de ensaio na demonstração ([[Decisões técnicas|Decisoes-tecnicas]], item 21) | gravados pelo autor com a webcam, fora do Git; **não** são base de avaliação |
-| Vídeo da VPS (`demo.mp4`) | alimentar a visão em produção, que não tem câmera | é um arquivo gravado (conferido em `/visao/estado` em 26/11/2026). **A origem não está registrada no repositório e não foi reconferida**: o autor deve confirmá-la antes da apresentação |
+| Vídeo da VPS (`demo.mp4`) | alimentar a visão em produção, que não tem câmera | clipes de **atividades normais (ADL, sem queda) do UR Fall**, origem confirmada pelo autor em 26/11/2026; o arquivo em uso foi conferido em `/visao/estado` no mesmo dia. Por não ter queda, ele não gera ocorrência: mostra a visão funcionando, não um acerto do detector |
+
+O vídeo da VPS vem do mesmo conjunto da avaliação, mas cumpre outro papel: é só a imagem que a demonstração exibe. A licença CC BY-NC-SA 4.0 pede atribuição (Kwolek e Kępski, 2014) e uso não comercial, e isso vale também para a exibição pública na VPS.
 
 ## Anotação
 

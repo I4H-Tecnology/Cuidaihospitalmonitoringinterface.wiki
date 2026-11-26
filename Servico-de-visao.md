@@ -78,7 +78,7 @@ A cada ocorrência, 5 s antes (buffer circular) e 5 s depois viram `visao/dados/
 
 - **Recall da RFC não medido.** No UR Fall o detector não acertou nenhuma queda do conjunto de teste; o motivo provável é o enquadramento e a resolução daquele conjunto (ver [[Validação do modelo|Validacao-do-modelo]]).
 - **`queda` × `permanencia_solo`:** num teste manual de 22/11/2026, `viu_transicao` não ficou verdadeiro, e as quedas saíram registradas como `permanencia_solo`. Não foi reconferido depois; o alerta sai do mesmo jeito, só o tipo muda.
-- **Sem câmera na VPS.** Em produção, a visão lê em laço um arquivo gravado (`demo.mp4`, modo de teste), cuja origem não foi reconferida (ver [[Validação do modelo|Validacao-do-modelo]]). O que a banca vê de detecção real são os registros de ensaio ([[Decisões técnicas|Decisoes-tecnicas]], item 21) e a demonstração local com a webcam.
+- **Sem câmera na VPS.** Em produção, a visão lê em laço um arquivo gravado (`demo.mp4`, modo de teste): clipes de atividades normais do UR Fall, sem queda, então ele não gera ocorrência (ver [[Validação do modelo|Validacao-do-modelo]]). O que a banca vê de detecção real são os registros de ensaio ([[Decisões técnicas|Decisoes-tecnicas]], item 21) e a demonstração local com a webcam.
 
 ## Como rodar e ensaiar
 

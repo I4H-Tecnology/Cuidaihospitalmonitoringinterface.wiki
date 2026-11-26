@@ -63,7 +63,7 @@ O repositório é **público**. Por isso a regra de nunca versionar `.env`, senh
 
 ## Produção
 
-Na VPS, só o Caddy publica porta (80 e 443); banco e API ficam na rede interna do Docker. O Dozzle (`/logs`) exige login. `/visao/stream` e `/visao/estado` são públicos, sem login: mostram um arquivo de vídeo gravado (`demo.mp4`), não câmera de paciente, e deixariam de poder ser públicos com câmera real. Ver [[Implantação e CI/CD|Implantacao-e-CI-CD]].
+Na VPS, só o Caddy publica porta (80 e 443); banco e API ficam na rede interna do Docker. O Dozzle (`/logs`) exige login. `/visao/stream` e `/visao/estado` são públicos, sem login: mostram um arquivo de vídeo gravado (`demo.mp4`, clipes do conjunto público UR Fall), não câmera de paciente, e deixariam de poder ser públicos com câmera real. Ver [[Implantação e CI/CD|Implantacao-e-CI-CD]].
 
 ## Princípio operacional
 
