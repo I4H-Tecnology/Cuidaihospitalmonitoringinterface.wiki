@@ -33,7 +33,7 @@ Projeto de Portfólio de Engenharia de Software, Centro Universitário Católica
 | CD | job `publicar` pronto, **nunca executado**. A VPS (`https://medsignal.tech`) foi publicada à mão em 24/11. Ver [[Implantação e CI/CD|Implantacao-e-CI-CD]] |
 | Análise estática | Semgrep, Bandit, `pip-audit` e `npm audit` no CI; SonarQube local com gate aprovado em 24/11 |
 | Observabilidade | `/api/saude`, `/health` da visão, log estruturado, Dozzle e tela Saúde do Sistema |
-| Wiki | estas páginas; **ainda não publicadas** (ver `README.md` desta pasta) |
+| Wiki | esta; publicada na Wiki do GitHub em 26/11/2026, com edição restrita a quem tem acesso de escrita |
 
 ## Onde está o código
 
