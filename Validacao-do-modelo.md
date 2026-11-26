@@ -10,7 +10,7 @@ Nesta linha de projeto isso é dito com todas as letras, não escondido: um núm
 
 ## O que foi medido: UR Fall (16/11/2026)
 
-Kwolek e Kępski (2014), UR Fall Detection Dataset, câmera 0: 70 clipes, 30 quedas e 40 atividades normais. Licença CC BY-NC-SA 4.0 (uso acadêmico, não comercial). Resultados versionados em `visao/dados/resultados/ur-fall/` (com `LEIA-ME.md`), medidos no commit `f64c1b2`; `regras.py`, `pipeline.py` e `caracteristicas.py` não mudaram desde então.
+Kwolek e Kępski (2014), UR Fall Detection Dataset, câmera 0: 70 clipes, 30 quedas e 40 atividades normais. Licença CC BY-NC-SA 4.0 (uso acadêmico, não comercial). Resultados versionados em `visao/dados/resultados/ur-fall/` (com `LEIA-ME.md`), medidos em **16/11/2026 no commit `f64c1b2`**. Não houve avaliação nova depois disso: o CI verde roda os testes, não reavalia o detector. De `f64c1b2` até `a44400c`, `visao/app` mudou só em `config.py` (retenção dos clipes), `fonte_video.py` (ritmo do arquivo no modo tempo real) e `clipes.py` (gravação pelo ffmpeg); detecção, pose, features, regras e o arnês de avaliação não mudaram (conferido no histórico do Git). Por isso o resultado é tratado como válido para a lógica de detecção atual, mas não foi medido de novo.
 
 | Medição | Recall | Precisão | FP (atividades normais) | Não avaliáveis |
 |---|---:|---:|---:|---:|
@@ -42,7 +42,15 @@ Vídeos encenados próprios, por barreira ética e de LGPD para usar imagens rea
 
 Limitação reconhecida pela própria RFC: dados encenados não capturam toda a variabilidade de quedas reais.
 
-**Ética e dados.** A direction da linha IA não aceita dataset pronto como dado da solução, nem base sem autorização. O UR Fall entra só como teste de generalização, com a licença registrada; o vídeo de demonstração da VPS também vem dele, o que precisa ser declarado na apresentação. As gravações próprias, quando forem feitas, serão de pessoas que consentiram e ficarão fora do Git.
+**Ética e dados.** A direction da linha IA não aceita dataset pronto como dado da solução, nem base sem autorização. O UR Fall entra só como teste de generalização, com a licença registrada. As gravações próprias, quando forem feitas, serão de pessoas que consentiram e ficarão fora do Git.
+
+**Três fontes de vídeo diferentes, que não se confundem:**
+
+| Fonte | Para quê | O que se sabe |
+|---|---|---|
+| UR Fall (câmera 0) | avaliação do detector (tabela acima) | conjunto público, licença CC BY-NC-SA 4.0, resultados versionados |
+| Clipes de ensaio do autor | registros de ensaio na demonstração ([[Decisões técnicas|Decisoes-tecnicas]], item 21) | gravados pelo autor com a webcam, fora do Git; **não** são base de avaliação |
+| Vídeo da VPS (`demo.mp4`) | alimentar a visão em produção, que não tem câmera | é um arquivo gravado (conferido em `/visao/estado` em 26/11/2026). **A origem não está registrada no repositório e não foi reconferida**: o autor deve confirmá-la antes da apresentação |
 
 ## Anotação
 

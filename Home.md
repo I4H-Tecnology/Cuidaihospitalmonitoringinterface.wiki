@@ -28,10 +28,10 @@ Projeto de Portfólio de Engenharia de Software, Centro Universitário Católica
 | Frontend (dashboard web e app da enfermagem) | funcional; todas as telas do menu leem da API. Perfis da banca (VISITOR e TCC) só abrem as telas da RFC; o TCC abre também a Saúde do Sistema. A tela "App Paciente" saiu do projeto em 26/11/2026 |
 | API (FastAPI) | login com JWT, RBAC no servidor, câmeras, clínica, ocorrências, alertas por WebSocket, clipes, acompanhantes e portal da família, prontuário, saúde, modo de teste e registros de ensaio |
 | Serviço de visão | pipeline completo, reconexão automática, clipe de evidência com expurgo (24 h; até 30 dias só em modo de teste), `/health` |
-| Validação da IA | **recall da RFC não medido.** Avaliado no conjunto público UR Fall: 0% de recall no teste. As gravações próprias que a RFC define ainda não foram feitas. Ver [[Validação do modelo|Validacao-do-modelo]] |
+| Validação da IA | **recall da RFC não medido.** Avaliado no conjunto público UR Fall em 16/11/2026 (commit `f64c1b2`): 0% de recall no teste; nenhuma avaliação nova depois disso. As gravações próprias que a RFC define ainda não foram feitas. Ver [[Validação do modelo|Validacao-do-modelo]] |
 | CI | GitHub Actions com 5 jobs de teste e análise; verde na branch de trabalho (execução #28, 26/11). Os pushes na `main` desde 27/08 falharam; a correção está no PR #3 |
 | CD | job `publicar` pronto, **nunca executado**. A VPS (`https://medsignal.tech`) foi publicada à mão em 24/11. Ver [[Implantação e CI/CD|Implantacao-e-CI-CD]] |
-| Análise estática | Semgrep, Bandit, `pip-audit` e `npm audit` no CI; SonarQube local com gate aprovado em 24/11 |
+| Análise estática | Semgrep, Bandit, `pip-audit` e `npm audit` no CI, a cada push; SonarQube local com gate aprovado na análise de 24/11/2026 (commit `abe8cc5`). Os commits de 25 e 26/11 passaram no CI, mas **não** foram analisados no Sonar |
 | Observabilidade | `/api/saude`, `/health` da visão, log estruturado, Dozzle e tela Saúde do Sistema |
 | Wiki | esta; publicada na Wiki do GitHub em 26/11/2026, com edição restrita a quem tem acesso de escrita |
 

@@ -1,6 +1,6 @@
 # Qualidade de código (SonarQube)
 
-Item obrigatório do núcleo comum: *análise estática*. Estado em 26/11/2026: gate aprovado na análise de 24/11, sem achado aberto. No CI ela já existe como Semgrep, Bandit, `pip-audit` e `npm audit` (job `seguranca`, ver [[Decisões técnicas|Decisoes-tecnicas]]). O SonarQube é a análise **complementar, local**: roda no contêiner do compose, não no GitHub Actions (o servidor fica na máquina de quem desenvolve e os runners do GitHub não o alcançam).
+Item obrigatório do núcleo comum: *análise estática*. Estado em 26/11/2026: a última análise do Sonar é a de 24/11/2026, no commit `abe8cc5`, com gate aprovado e sem achado aberto. Os commits posteriores passaram no CI, mas não foram analisados no Sonar. No CI ela já existe como Semgrep, Bandit, `pip-audit` e `npm audit` (job `seguranca`, ver [[Decisões técnicas|Decisoes-tecnicas]]). O SonarQube é a análise **complementar, local**: roda no contêiner do compose, não no GitHub Actions (o servidor fica na máquina de quem desenvolve e os runners do GitHub não o alcançam).
 
 ## Como reproduzir
 

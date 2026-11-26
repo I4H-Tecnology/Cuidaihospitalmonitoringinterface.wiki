@@ -11,7 +11,7 @@ Item obrigatório do núcleo comum: *monitoramento ou observabilidade da soluç�
 | API, liveness | `GET /health` | nenhuma | `{"status": "ok", "banco": "conectado"}`; é o healthcheck do contêiner |
 | Serviço de visão | `GET /health` na porta 8001 | nenhuma (rede local) | tabela abaixo |
 | Serviço de visão | `GET /estado` | nenhuma | quem está em cena, estado de cada um, impedimentos, latência do quadro, estado da captura |
-| **Logs ao vivo (Dozzle)** | local: `http://localhost:8888`; VPS: `https://medsignal.tech/logs` | local: nenhuma, a porta só abre em `127.0.0.1`; VPS: login do Dozzle | log e nível de cada contêiner do compose (banco, API) e o consumo de CPU e memória deles. Lê os logs do Docker e não guarda cópia. **Não mostra o serviço de visão com webcam**, que roda nativo no Windows: o log dele fica no terminal onde foi iniciado |
+| **Logs ao vivo (Dozzle)** | local: `http://localhost:8888`; VPS: `https://medsignal.tech/logs` | local: nenhuma, a porta só abre em `127.0.0.1`; VPS: login do Dozzle (conferido em 26/11/2026: `/logs/` redireciona para `/logs/login`) | log e nível de cada contêiner do compose (banco, API) e o consumo de CPU e memória deles. Lê os logs do Docker e não guarda cópia. **Não mostra o serviço de visão com webcam**, que roda nativo no Windows: o log dele fica no terminal onde foi iniciado |
 
 ## Em produção (VPS)
 

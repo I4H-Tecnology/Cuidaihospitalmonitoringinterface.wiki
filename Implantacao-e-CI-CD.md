@@ -54,8 +54,8 @@ Configuração no GitHub (feita em 24/11): segredo `VPS_SSH_KEY` e variáveis `V
 | `caddy` | único que publica porta (80 e 443), HTTPS automático. `/api/*` (inclusive o WebSocket) vai para a API; `/visao/stream` e `/visao/estado` para a visão; `/logs` para o Dozzle; o resto para o painel |
 | `frontend` | build do Vite servido por nginx |
 | `backend` | API |
-| `visao` | serviço de visão em contêiner; sem câmera na VPS, lê o vídeo de demonstração em laço |
-| `dozzle` | logs dos contêineres, **com login** |
+| `visao` | serviço de visão em contêiner; sem câmera na VPS, lê em laço um arquivo gravado (`demo.mp4`; origem a confirmar, ver [[Validação do modelo|Validacao-do-modelo]]) |
+| `dozzle` | logs dos contêineres, **com login** (conferido em 26/11/2026) |
 | `db` | PostgreSQL 16, só na rede interna |
 
 Banco, API e Adminer não publicam porta. `/visao/health` e o resto de `/visao/*` devolvem 404 de propósito: o diagnóstico da visão não fica aberto na internet.

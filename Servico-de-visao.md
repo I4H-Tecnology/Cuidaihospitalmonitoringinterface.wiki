@@ -13,7 +13,7 @@ A RFC 5.5 descreve sete etapas. Este é o estado de cada uma:
 | 3 | Inferência | pronta | `app/deteccao.py` (YOLOv8n + ByteTrack) e `app/pose.py` (MediaPipe Pose sobre o recorte da pessoa) |
 | 4 | Pós-processamento | pronta | `app/caracteristicas.py`: cinco features invariantes a escala |
 | 5 | Decisão | pronta | `app/regras.py`: limiares e máquina de três estados |
-| 6 | Validação | **arnês pronto; medido só no UR Fall (0% de recall no teste)** | `avaliar.py`, `calibrar.py`, `app/avaliacao.py`; as gravações próprias que a RFC define ainda não existem. Ver [[Validação do modelo|Validacao-do-modelo]] |
+| 6 | Validação | **arnês pronto; medido só no UR Fall, em 16/11/2026, commit `f64c1b2` (0% de recall no teste)** | `avaliar.py`, `calibrar.py`, `app/avaliacao.py`; as gravações próprias que a RFC define ainda não existem. Ver [[Validação do modelo|Validacao-do-modelo]] |
 | 7 | Implantação | pronta | `app/publicador.py` (registro na API com fila em disco), `app/servidor.py` (MJPEG, estado, saúde), `app/clipes.py` |
 
 Sobre os 8 fps: uma queda dura cerca de um segundo. Processar 30 fps gasta CPU para produzir quadros quase idênticos; 8 fps dão oito amostras dentro do evento.
@@ -44,7 +44,7 @@ Elas implementam a RN10 literalmente: "alteração brusca de postura, perda de v
 | `quadros_para_recuperar` | 10 | maior que o anterior de propósito: sair do alerta deve custar mais que entrar |
 | `segundos_para_ocorrencia` | 3,0 s | a "permanência anormal no chão" da RN10; abaixo disso, quem deitou vira alerta |
 
-Estes valores vieram da geometria do problema, **não de dados**. A calibração por holdout (`calibrar.py`) rodou no UR Fall em 16/11/2026 e **não ajudou** (melhor recall de 6,7% em 729 combinações, 0% no teste), então os limiares de `regras.py` não foram trocados. A calibração que vale para a RFC é a das gravações próprias, quando existirem.
+Estes valores vieram da geometria do problema, **não de dados**. A calibração por holdout (`calibrar.py`) rodou no UR Fall em 16/11/2026 (commit `f64c1b2`) e **não ajudou** (melhor recall de 6,7% em 729 combinações, 0% no teste), então os limiares de `regras.py` não foram trocados. A calibração que vale para a RFC é a das gravações próprias, quando existirem.
 
 ## A máquina de estados
 
@@ -78,7 +78,7 @@ A cada ocorrência, 5 s antes (buffer circular) e 5 s depois viram `visao/dados/
 
 - **Recall da RFC não medido.** No UR Fall o detector não acertou nenhuma queda do conjunto de teste; o motivo provável é o enquadramento e a resolução daquele conjunto (ver [[Validação do modelo|Validacao-do-modelo]]).
 - **`queda` × `permanencia_solo`:** num teste manual de 22/11/2026, `viu_transicao` não ficou verdadeiro, e as quedas saíram registradas como `permanencia_solo`. Não foi reconferido depois; o alerta sai do mesmo jeito, só o tipo muda.
-- **Sem câmera na VPS.** Em produção, a visão lê um vídeo gravado em laço (modo de teste). O que a banca vê de detecção real são os registros de ensaio ([[Decisões técnicas|Decisoes-tecnicas]], item 21) e a demonstração local com a webcam.
+- **Sem câmera na VPS.** Em produção, a visão lê em laço um arquivo gravado (`demo.mp4`, modo de teste), cuja origem não foi reconferida (ver [[Validação do modelo|Validacao-do-modelo]]). O que a banca vê de detecção real são os registros de ensaio ([[Decisões técnicas|Decisoes-tecnicas]], item 21) e a demonstração local com a webcam.
 
 ## Como rodar e ensaiar
 
