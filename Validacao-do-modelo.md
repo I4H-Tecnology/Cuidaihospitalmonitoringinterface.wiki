@@ -42,6 +42,8 @@ Vídeos encenados próprios, por barreira ética e de LGPD para usar imagens rea
 
 Limitação reconhecida pela própria RFC: dados encenados não capturam toda a variabilidade de quedas reais.
 
+**Ensaio ao vivo de 26/11/2026 (não é medição).** Com a webcam, o autor encenou quedas em dois lugares. Num corredor estreito, com a câmera baixa olhando reto e a queda na direção da câmera, não houve detecção: a cabeça saía do quadro e o corpo deitado continuava "alto" na imagem. Num cômodo largo, com a queda atravessando a imagem, o serviço marcou a pessoa como caída e publicou a ocorrência com o clipe. Não houve contagem de tentativas, então **nenhum número sai daí**; serve só como indício a favor da explicação do UR Fall (enquadramento) e como lição para as gravações: câmera alta, cômodo largo e quedas em mais de uma direção, inclusive a desfavorável, para o resultado não ficar inflado. **As gravações da base ainda não foram feitas.**
+
 **Ética e dados.** A direction da linha IA não aceita dataset pronto como dado da solução, nem base sem autorização. O UR Fall entra só como teste de generalização, com a licença registrada. As gravações próprias, quando forem feitas, serão de pessoas que consentiram e ficarão fora do Git.
 
 **Três fontes de vídeo diferentes, que não se confundem:**

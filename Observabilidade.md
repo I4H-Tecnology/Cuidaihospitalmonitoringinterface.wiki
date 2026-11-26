@@ -47,5 +47,6 @@ Não há coluna escrita por alguém. A API deriva `conectada` de `ultimo_ping` n
 | contadores da Saúde zerados com a visão no ar | provavelmente duas instâncias da visão abertas ao mesmo tempo (no Windows, as duas conseguem escutar a mesma porta) | deixar um terminal só |
 | tela diz "câmera fora do ar" | o serviço está de pé e reconectando sozinho | conferir cabo, rede ou a câmera; a captura volta sem reiniciar nada |
 | `fps_real` bem abaixo de `fps_alvo` | CPU saturada | reduzir `VISAO_LARGURA` ou o fps alvo; conferir o que mais roda na máquina |
+| `fps_real` perto de 1 num notebook, com GPU no `dispositivo` | notebook na bateria: o Windows segura a placa de vídeo no modo de economia. Visto em 26/11/2026 numa RTX 4050: ~1 quadro/s na bateria, ~7 na tomada (alvo 8), latência média de 90 ms | ligar na tomada; modo de energia "Melhor desempenho" |
 | `publicacao.aguardando_em_disco` crescendo | a API não está aceitando ocorrências | conferir a API; os eventos serão reenviados quando ela voltar |
 | `clipes.ultimo_expurgo` parado há mais de uma hora | a rotina de expurgo travou | reiniciar o serviço; a API também expurga |
