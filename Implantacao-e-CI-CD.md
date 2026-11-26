@@ -9,13 +9,15 @@ Item obrigatório do núcleo comum: *CI/CD* e *aplicação em nuvem, pública e 
 | CI (testes e análise) | **funciona**: 5 jobs verdes na `main` (execução #31) e nos PRs #3 e #4 |
 | CD (job `publicar`) | **funciona**: primeira execução em 26/11/2026, execução #31, 5 min; resumo do job: "Publicado: commit d9aaeda… em https://medsignal.tech" |
 | Job `imagem` | **funciona**: primeira execução na mesma execução #31 |
-| Aplicação no ar | `https://medsignal.tech`, publicada **pelo pipeline**, commit `d9aaeda` (merge do PR #4). Antes disso a VPS tinha sido publicada à mão, em 24/11 |
+| Aplicação no ar | `https://medsignal.tech`, publicada **pelo pipeline**, commit `9731d8a` (merge do PR #6, segunda publicação, execução #36: `publicar` em 34 s). Antes da primeira publicação automática a VPS tinha sido publicada à mão, em 24/11 |
 
 **Conferido de fora depois da publicação (26/11/2026):** painel novo no ar (sem a tela App Paciente), `/api/modo-de-teste` passou de 404 para 200, visão rodando com o vídeo de demonstração, `/visao/health` 404, Dozzle pedindo login, rota protegida devolvendo 401 sem token. Os avisos da execução são só de versão do Node nas ações do GitHub.
 
 ## O caminho de uma mudança até o ar
 
-mudança no código → PR com os 5 jobs de teste → merge na `qa` → PR `qa` → `main` → merge na `main` → `imagem` e `publicar` (confere o servidor, envia a árvore testada, `atualizar.sh` com volta automática) → teste de fumaça pela internet → `~/medsignal/VERSAO` igual ao commit. Na primeira vez: PR #3 → `qa` (`72b4cac`), PR #4 → `main` (`d9aaeda`), execução #31.
+mudança no código → PR com os 5 jobs de teste → merge na `qa` → PR `qa` → `main` → merge na `main` → `imagem` e `publicar` (confere o servidor, envia a árvore testada, `atualizar.sh` com volta automática) → teste de fumaça pela internet → `~/medsignal/VERSAO` igual ao commit. Na primeira vez: PR #3 → `qa` (`72b4cac`), PR #4 → `main` (`d9aaeda`), execução #31. Na segunda, com dois ajustes vistos depois da primeira (tema escuro e cache do painel): PR #5 → `qa` (`0ec70b1`), PR #6 → `main` (`9731d8a`), execução #36.
+
+**Branches:** a opção do GitHub que apaga a branch de origem depois do merge estava ligada e apagou a `qa` no primeiro merge na `main`. Ela foi desligada em 26/11/2026 e a `qa` recriada a partir da `main`, para o fluxo branch → `qa` → `main` continuar.
 
 ## O pipeline (`.github/workflows/ci.yml`)
 
@@ -59,7 +61,7 @@ Configuração no GitHub (feita em 24/11): segredo `VPS_SSH_KEY` e variáveis `V
 | Contêiner | Papel |
 |---|---|
 | `caddy` | único que publica porta (80 e 443), HTTPS automático. `/api/*` (inclusive o WebSocket) vai para a API; `/visao/stream` e `/visao/estado` para a visão; `/logs` para o Dozzle; o resto para o painel |
-| `frontend` | build do Vite servido por nginx |
+| `frontend` | build do Vite servido por nginx: `index.html` com `Cache-Control: no-cache` (revalida a cada visita; sem mudança, 304) e `/assets/` com cache de um ano, porque o nome muda a cada build. Assim, depois de uma publicação, o navegador não fica preso na versão antiga |
 | `backend` | API |
 | `visao` | serviço de visão em contêiner; sem câmera na VPS, lê em laço um arquivo gravado (`demo.mp4`: clipes de atividades normais do UR Fall, sem queda; ver [[Validação do modelo|Validacao-do-modelo]]) |
 | `dozzle` | logs dos contêineres, **com login** (conferido em 26/11/2026) |

@@ -130,7 +130,7 @@ Em produção não há câmera de paciente. Para a banca ver em Alertas Clínico
 
 ## 22. Publicação pelo pipeline, com SSH como transporte
 
-**RFC 5.6** e o núcleo comum (CI/CD). O Playbook veta deploy manual por SSH/FTP. Aqui quem publica é o job `publicar`, só em push na `main`, só depois dos cinco jobs verdes, e só a árvore do commit testado; o SSH é o meio de transporte, com a impressão digital do servidor conferida antes. Se a versão nova não ficar saudável, as imagens voltam sozinhas. A primeira publicação automática rodou em 26/11/2026 (execução #31, commit `d9aaeda`); antes disso a VPS tinha sido publicada à mão, em 24/11. Detalhes em [[Implantação e CI/CD|Implantacao-e-CI-CD]].
+**RFC 5.6** e o núcleo comum (CI/CD). O Playbook veta deploy manual por SSH/FTP. Aqui quem publica é o job `publicar`, só em push na `main`, só depois dos cinco jobs verdes, e só a árvore do commit testado; o SSH é o meio de transporte, com a impressão digital do servidor conferida antes. Se a versão nova não ficar saudável, as imagens voltam sozinhas. A primeira publicação automática rodou em 26/11/2026 (execução #31, commit `d9aaeda`) e a segunda no mesmo dia (execução #36, commit `9731d8a`); antes disso a VPS tinha sido publicada à mão, em 24/11. Detalhes em [[Implantação e CI/CD|Implantacao-e-CI-CD]].
 
 ## 23. Retirada da tela App Paciente (26/11/2026)
 

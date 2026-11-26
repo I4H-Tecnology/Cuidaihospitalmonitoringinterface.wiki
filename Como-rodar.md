@@ -84,7 +84,7 @@ visao/.venv/Scripts/python.exe -m unittest discover -s visao/testes -t .
 python -m py_compile backend/app/*.py backend/app/rotas/*.py visao/app/*.py
 ```
 
-Esperado em 26/11/2026 (commit `a44400c`): tipos sem erro, **533** testes no frontend (6 ignorados), **153** no backend (1 pulado), **58** na visão (unittest, não pytest), tudo compilando. `npm run test:coverage` reescreve os pisos de cobertura em `frontend/vite.config.ts` quando a cobertura sobe; não commite essa mudança sem querer. O CI roda a mesma bateria e mais o módulo financeiro e a análise de segurança: ver [[Implantação e CI/CD|Implantacao-e-CI-CD]].
+Esperado em 26/11/2026 (commit `9731d8a`): tipos sem erro, **536** testes no frontend (6 ignorados), **153** no backend (1 pulado), **58** na visão (unittest, não pytest), tudo compilando. `npm run test:coverage` reescreve os pisos de cobertura em `frontend/vite.config.ts` quando a cobertura sobe; não commite essa mudança sem querer. O CI roda a mesma bateria e mais o módulo financeiro e a análise de segurança: ver [[Implantação e CI/CD|Implantacao-e-CI-CD]].
 
 ## Validar o detector
 
